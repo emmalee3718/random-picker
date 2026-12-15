@@ -294,7 +294,7 @@
                         <i data-lucide="info" class="w-4 h-4 text-indigo-600"></i> 1. 프로그램 소개
                     </h4>
                     <p class="text-slate-600">
-                        본 웹 애플리케이션은 학교, 학원, 회사, 팀 프로젝트 등 다양한 모임에서 <strong>팀/조 편성, 사다리 타기, 룰렛 돌리기, 발표자 및 당첨자 무작위 추첨</strong>을 간편하게 진행할 수 있도록 제작된 만능 뽑기 플랫폼입니다.
+                        본 웹 애플리케이션은 학교, 학학, 회사, 팀 프로젝트 등 다양한 모임에서 <strong>팀/조 편성, 사다리 타기, 룰렛 돌리기, 발표자 및 당첨자 무작위 추첨</strong>을 간편하게 진행할 수 있도록 제작된 만능 뽑기 플랫폼입니다.
                     </p>
                     <p class="text-slate-600">
                         <strong>추천 대상:</strong> 학교 교사 및 학생, 팀 프로젝트 조장, 모임 운영진, 이벤트 진행자 등
@@ -346,7 +346,7 @@
                         <ol class="list-decimal list-inside space-y-1 text-xs text-slate-600 pl-2">
                             <li>[랜덤 팀 짜기] 탭으로 이동합니다.</li>
                             <li>'조 개수 기준' 또는 '조당 인원 기준' 선택 후 목표 숫자를 입력합니다.</li>
-                            <li>필요 시 '성별 비율 균등' 또는 '역량 점수 균등' 체크박스를 켭니다.</li>
+                            <li>필요 시 '성별 비율 균등' 또는 '역량 점수 균등' 체크박스를 습니.</li>
                             <li>[팀 무작위 배치 실행] 버튼을 누르고, 우측의 [결과 텍스트 복사]로 결과를 공유합니다.</li>
                         </ol>
                     </div>
@@ -416,6 +416,7 @@
             loadFromLocalStorage();
             updateGroupSelectUI();
             loadGroupData();
+            switchTab('groups');
             lucide.createIcons();
         });
 
@@ -449,8 +450,11 @@
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
 
-            document.getElementById(`tab-${tabId}`).classList.add('active');
-            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            const activeContent = document.getElementById(`content-${tabId}`);
+
+            if (activeTab) activeTab.classList.add('active');
+            if (activeContent) activeContent.classList.remove('hidden');
 
             if (tabId === 'roulette') initRoulette();
             if (tabId === 'ladder') initLadder();
@@ -657,6 +661,7 @@
 
         function initRoulette() {
             const canvas = document.getElementById('roulette-canvas');
+            if(!canvas) return;
             const ctx = canvas.getContext('2d');
             const members = getCurrentMembers();
 
@@ -741,6 +746,7 @@
         function initLadder() {
             const members = getCurrentMembers();
             const canvas = document.getElementById('ladder-canvas');
+            if(!canvas) return;
             const ctx = canvas.getContext('2d');
             const rawGoals = document.getElementById('ladder-goals-input').value.split(',').map(s => s.trim());
 
